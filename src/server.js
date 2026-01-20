@@ -1,7 +1,7 @@
 import express from 'express';
 import dotenv from 'dotenv';
 import cors from 'cors';
-import morgan from 'morgan';
+import logger from 'morgan';
 
 dotenv.config();
 
@@ -16,7 +16,7 @@ app.use(
     origin: true,
   }),
 );
-app.use(morgan('dev'));
+app.use(logger('dev'));
 
 app.get('/', (_, res) => {
   res.json({
